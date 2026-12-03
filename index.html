@@ -3,326 +3,615 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adiba Tirandaz — Senior Software Engineer (Frontend & Full-Stack)</title>
-  <meta name="description" content="Senior Software Engineer specializing in Angular, React, TypeScript, Node.js, Express.js, Python/Flask, PostgreSQL, performance optimization, testing, and technical leadership. Open to relocation anywhere in Finland." />
+  <title>Adiba Tirandaz — Senior Software Engineer</title>
+  <meta name="description" content="Adiba Tirandaz — Senior Software Engineer specializing in Frontend Architecture & Full-Stack Web Engineering (Angular, React, TypeScript, Node.js, Express.js, Python/Flask, PostgreSQL). Open to international relocation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F8FAFC;
+      --bg: #FAFAFB;
       --surface: #FFFFFF;
-      --surface-alt: #F1F5F9;
+      --surface-subtle: #F3F5F8;
       --text: #0F172A;
-      --text-muted: #475569;
-      --primary: #1B365D;
-      --accent: #1D4ED8;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --primary: #112A46;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
       --accent-soft: #EFF6FF;
       --border: #E2E8F0;
-      --badge-bg: #ECFDF5;
-      --badge-text: #065F46;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --border-strong: #CBD5E1;
+      --emerald-bg: #ECFDF5;
+      --emerald-text: #065F46;
+      --emerald-dot: #10B981;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
     }
     [data-theme="dark"] {
-      --bg: #0B1120;
+      --bg: #090D16;
       --surface: #111827;
-      --surface-alt: #1E293B;
+      --surface-subtle: #1A2333;
       --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
-      --primary: #93C5FD;
+      --primary: #E2E8F0;
       --accent: #60A5FA;
-      --accent-soft: #1E3A5F;
+      --accent-hover: #93C5FD;
+      --accent-soft: rgba(59, 130, 246, 0.14);
       --border: #1F2937;
-      --badge-bg: #064E3B;
-      --badge-text: #A7F3D0;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --border-strong: #334155;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-text: #6EE7B7;
+      --emerald-dot: #34D399;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .hero-grid > *, .skills-grid > *, .projects-grid > *, .pillars-grid > *, .two-col > * { min-width: 0; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.025em; }
+    a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
-    /* Header / Nav */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(248, 250, 252, 0.92);
-      backdrop-filter: blur(10px);
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .grid-child-safe > * { min-width: 0; }
+
+    /* Subtle Hero Background Grid */
+    .hero-wrap {
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -20%, rgba(37, 99, 235, 0.08), transparent),
+        var(--bg);
       border-bottom: 1px solid var(--border);
     }
-    [data-theme="dark"] header { background: rgba(11, 17, 32, 0.92); }
-    .nav-inner {
+    [data-theme="dark"] .hero-wrap {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -20%, rgba(96, 165, 250, 0.12), transparent),
+        var(--bg);
+    }
+
+    /* Navigation */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(250, 250, 251, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] header { background: rgba(9, 13, 22, 0.85); }
+    .nav-bar {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      height: 68px; gap: 16px;
     }
-    .brand { font-weight: 700; font-size: 1.05rem; color: var(--primary); letter-spacing: -0.02em; }
-    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
-    .nav-links a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 16px; border-radius: 6px; font-size: 0.88rem; font-weight: 600;
-      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease;
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.05rem; color: var(--text);
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
     }
-    .btn-primary { background: var(--primary); color: #FFFFFF; }
-    [data-theme="dark"] .btn-primary { background: var(--accent); color: #0B1120; }
-    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
-    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { background: var(--surface-alt); text-decoration: none; }
-    .theme-btn {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      width: 36px; height: 36px; border-radius: 6px; cursor: pointer; font-size: 0.95rem;
+    .brand-mark {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--primary); color: #FFFFFF;
+      font-size: 0.78rem; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center;
     }
+    [data-theme="dark"] .brand-mark { background: var(--accent); color: #090D16; }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .nav-links a { color: var(--text-muted); font-size: 0.88rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.15s ease; font-size: 0.95rem;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); background: var(--surface-subtle); }
+    .menu-toggle { display: none; }
+
+    .mobile-nav {
+      display: none; border-top: 1px solid var(--border);
+      background: var(--surface); padding: 14px 24px 18px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav ul { list-style: none; display: grid; gap: 12px; }
+    .mobile-nav a { color: var(--text); font-weight: 500; font-size: 0.95rem; display: block; padding: 4px 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 600; line-height: 1.2;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; box-shadow: var(--shadow-sm); }
+    [data-theme="dark"] .btn-primary { background: var(--accent); color: #090D16; }
+    .btn-primary:hover { opacity: 0.92; color: #FFFFFF; transform: translateY(-1px); }
+    [data-theme="dark"] .btn-primary:hover { color: #090D16; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: var(--shadow-sm); }
+    .btn-secondary:hover { border-color: var(--border-strong); background: var(--surface-subtle); color: var(--text); transform: translateY(-1px); }
 
     /* Hero */
-    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
-    .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 36px; align-items: start; }
-    .status-pill {
+    .hero { padding: 76px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.38fr 1fr; gap: 44px; align-items: center; }
+    .availability-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--badge-bg); color: var(--badge-text);
-      font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
-      margin-bottom: 18px;
+      background: var(--emerald-bg); color: var(--emerald-text);
+      font-size: 0.78rem; font-weight: 600; padding: 6px 13px; border-radius: 999px;
+      margin-bottom: 20px; border: 1px solid rgba(16, 185, 129, 0.22);
     }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-    h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.15;
-      letter-spacing: -0.03em; color: var(--text); margin-bottom: 12px;
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-dot);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
-    .hero-sub { font-size: 1.15rem; font-weight: 500; color: var(--primary); margin-bottom: 16px; }
-    .hero-desc { color: var(--text-muted); font-size: 0.98rem; max-width: 600px; margin-bottom: 24px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.2vw, 3.1rem); font-weight: 800; line-height: 1.1;
+      color: var(--text); margin-bottom: 14px;
+    }
+    .hero-role {
+      font-size: 1.15rem; font-weight: 600; color: var(--accent); margin-bottom: 16px;
+    }
+    .hero-bio {
+      font-size: 1rem; color: var(--text-secondary); max-width: 590px; margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .hero-meta-links {
+      display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.86rem; font-weight: 500; color: var(--text-muted);
+    }
+    .hero-meta-links a { color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px; }
+    .hero-meta-links a:hover { color: var(--text); }
 
-    .summary-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 22px; box-shadow: var(--shadow);
+    /* Recruiter Snapshot Card */
+    .snapshot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow-md);
     }
-    .summary-card h2 {
-      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--text-muted); margin-bottom: 14px;
+    .snapshot-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .facts-list { list-style: none; display: grid; gap: 12px; }
-    .facts-list li { display: flex; flex-direction: column; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .facts-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .fact-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
-    .fact-value { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .snapshot-head span {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);
+    }
+    .snapshot-list { list-style: none; display: grid; gap: 14px; }
+    .snapshot-list li { display: flex; flex-direction: column; gap: 2px; }
+    .snap-k { font-size: 0.76rem; color: var(--text-muted); font-weight: 500; }
+    .snap-v { font-size: 0.92rem; color: var(--text); font-weight: 600; }
 
     /* Sections */
-    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
     section:last-of-type { border-bottom: none; }
-    .sec-head { margin-bottom: 28px; }
-    .sec-kicker {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 500;
-      color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+    .sec-header { max-width: 680px; margin-bottom: 36px; }
+    .sec-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px;
     }
-    .sec-title { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-    .sec-lead { color: var(--text-muted); font-size: 0.95rem; margin-top: 6px; max-width: 720px; }
+    .sec-title { font-size: clamp(1.5rem, 2.5vw, 1.95rem); font-weight: 800; color: var(--text); margin-bottom: 8px; }
+    .sec-sub { font-size: 0.96rem; color: var(--text-muted); }
 
-    /* Skills Grid */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .skill-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 18px 20px; box-shadow: var(--shadow);
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
-    .skill-card h3 { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card h3 { font-size: 0.96rem; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .tag-group { display: flex; flex-wrap: wrap; gap: 7px; }
     .tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
-      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
-      padding: 3px 8px; border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 500;
+      background: var(--surface-subtle); color: var(--text-secondary);
+      border: 1px solid var(--border); padding: 4px 9px; border-radius: 6px;
     }
 
-    /* Timeline / Experience */
-    .timeline { display: grid; gap: 18px; }
+    /* Projects / Case Studies */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .project-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .proj-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft); display: inline-block;
+      padding: 3px 9px; border-radius: 5px; margin-bottom: 10px;
+    }
+    .project-card h3 { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .proj-detail { font-size: 0.89rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .proj-detail strong { color: var(--text); font-weight: 600; }
+    .proj-footer {
+      padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 0.84rem;
+    }
+    .proj-note { color: var(--text-muted); font-style: italic; }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 18px; position: relative; }
     .exp-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 22px 24px; box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 26px; box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .exp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
-    .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--text); }
-    .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--primary); font-weight: 600; }
-    .exp-org { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; margin-bottom: 12px; }
-    .exp-card ul { padding-left: 18px; display: grid; gap: 6px; }
-    .exp-card li { font-size: 0.92rem; color: var(--text-muted); }
-    .exp-card li strong { color: var(--text); }
-
-    /* Case Studies / Projects */
-    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .proj-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    .exp-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .exp-header {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 4px;
     }
-    .proj-type {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600;
-      color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+    .exp-role { font-size: 1.06rem; font-weight: 700; color: var(--text); }
+    .exp-period {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600;
+      color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 5px;
     }
-    .proj-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
-    .proj-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
-    .proj-links { display: flex; gap: 14px; font-size: 0.85rem; font-weight: 600; padding-top: 8px; border-top: 1px solid var(--border); }
+    .exp-org { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); margin-bottom: 12px; }
+    .exp-card ul { padding-left: 18px; display: grid; gap: 7px; }
+    .exp-card li { font-size: 0.91rem; color: var(--text-secondary); }
+    .exp-card li strong { color: var(--text); font-weight: 600; }
 
     /* Engineering Pillars */
-    .pillars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .pillar {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px;
+    .pillars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600;
+      color: var(--accent); margin-bottom: 6px;
     }
-    .pillar h3 { font-size: 0.96rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-    .pillar p { font-size: 0.89rem; color: var(--text-muted); }
+    .card p { font-size: 0.9rem; color: var(--text-secondary); }
 
-    /* Education & Contact */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .info-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 22px;
-    }
-    .info-box h3 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
-    .info-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; }
+    /* Resumes & Contact */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .cv-buttons { display: grid; gap: 10px; margin: 16px 0 22px; }
+    .contact-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; font-size: 0.92rem; color: var(--text-secondary); }
+    .contact-list strong { color: var(--text); }
 
     footer {
-      padding: 28px 0; text-align: center; font-size: 0.84rem; color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      padding: 32px 0; border-top: 1px solid var(--border);
+      font-size: 0.84rem; color: var(--text-muted);
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    /* Subtle Reveal Animation */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .hero-grid, .skills-grid, .projects-grid, .pillars-grid, .two-col { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .hero { padding: 48px 0 44px; }
+      section { padding: 48px 0; }
+    }
+    @media (max-width: 720px) {
+      .nav-links, .nav-cv-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
       .container { padding: 0 16px; }
-      .hero { padding: 32px 0 28px; }
-      section { padding: 34px 0; }
-      .status-pill { font-size: 0.74rem; white-space: normal; }
-      .btn { padding: 8px 12px; font-size: 0.84rem; }
-      h1 { font-size: 1.85rem; }
+      .hero h1 { font-size: 2rem; }
+      .availability-pill { font-size: 0.74rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav-inner">
-      <a class="brand" href="#top">Adiba Tirandaz</a>
-      <nav aria-label="Primary Navigation">
+    <div class="container nav-bar">
+      <a class="brand" href="#top"><span class="brand-mark">AT</span> Adiba Tirandaz</a>
+      <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Case Studies</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#engineering">Engineering</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#resumes">Resumes &amp; Contact</a></li>
         </ul>
       </nav>
-      <div class="nav-actions">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
-        <a class="btn btn-primary" href="#resumes">Download CV</a>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">◐</button>
+        <a class="btn btn-primary nav-cv-desktop" href="#resumes">Download CVs</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
       </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <ul>
+        <li><a href="#projects">Case Studies</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Technical Skills</a></li>
+        <li><a href="#engineering">Engineering Standards</a></li>
+        <li><a href="#resumes">Download CVs &amp; Contact</a></li>
+      </ul>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero -->
-    <div class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="status-pill"><span class="status-dot"></span> Open to Relocation Anywhere in Finland &middot; 15-Day Notice</div>
-          <h1>Senior Software Engineer</h1>
-          <div class="hero-sub">Frontend Architecture &amp; Full-Stack Web Engineering</div>
-          <p class="hero-desc">
-            Experienced software engineer (Feb 2019 &ndash; Present) building maintainable, high-performance web applications with
-            <strong>Angular, React, TypeScript, Node.js, Express.js, Python/Flask, PostgreSQL, and MySQL</strong>.
-            Focused on modular architecture, application performance, automated testing, JWT/OAuth/RBAC security, and end-to-end technical leadership.
-          </p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#projects">Selected Case Studies</a>
-            <a class="btn btn-outline" href="https://github.com/tirandazadiba1-blip" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-            <a class="btn btn-outline" href="https://www.linkedin.com/in/adiba-tirandaz-09a94236b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="hero-wrap">
+      <div class="container hero">
+        <div class="hero-grid grid-child-safe">
+          <div>
+            <div class="availability-pill">
+              <span class="pulse-dot"></span>
+              Open to International Relocation &middot; 15-Day Notice
+            </div>
+            <h1>Senior Software Engineer</h1>
+            <div class="hero-role">Frontend Architecture &amp; Full-Stack Web Engineering</div>
+            <p class="hero-bio">
+              Software engineer with continuous production experience since February 2019, architecting maintainable, high-performance web applications across
+              <strong>Angular, React, TypeScript, Node.js, Express.js, Python/Flask, PostgreSQL, and MySQL</strong>.
+              Combining deep frontend craftsmanship with full-stack ownership, automated testing, security engineering, and multi-developer technical leadership.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./assets/Adiba_Tirandaz_Senior_Full_Stack_Engineer_CV.pdf" download="Adiba_Tirandaz_Senior_Full_Stack_Engineer_CV.pdf">Download Full-Stack Engineer CV</a>
+              <a class="btn btn-secondary" href="./assets/Adiba_Tirandaz_Senior_Frontend_Engineer_CV.pdf" download="Adiba_Tirandaz_Senior_Frontend_Engineer_CV.pdf">Download Frontend Engineer CV</a>
+            </div>
+            <div class="hero-meta-links">
+              <a href="https://github.com/tirandazadiba1-blip" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+              <a href="https://www.linkedin.com/in/adiba-tirandaz-09a94236b/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+              <a href="mailto:tirandazadiba1@gmail.com">tirandazadiba1@gmail.com</a>
+            </div>
           </div>
-        </div>
 
-        <aside class="summary-card" aria-label="Candidate Overview">
-          <h2>Quick Facts for Recruiters</h2>
-          <ul class="facts-list">
-            <li>
-              <span class="fact-label">Engineering Tenure</span>
-              <span class="fact-value">Feb 2019 &ndash; Present (Frontend &amp; Full-Stack)</span>
-            </li>
-            <li>
-              <span class="fact-label">Current Role</span>
-              <span class="fact-value">Consultant &ndash; Full-Stack &amp; Tech Leadership (Zipflex)</span>
-            </li>
-            <li>
-              <span class="fact-label">Education</span>
-              <span class="fact-value">M.Sc. Computer Science (SPPU, Grade A, English)</span>
-            </li>
-            <li>
-              <span class="fact-label">Relocation &amp; Availability</span>
-              <span class="fact-value">Pune, India &rarr; Finland &middot; 15-Day Notice &middot; Negotiable</span>
-            </li>
-          </ul>
-        </aside>
+          <aside class="snapshot-card" aria-label="Executive Overview">
+            <div class="snapshot-head">
+              <span>Recruiter Snapshot</span>
+              <span>Feb 2019 &ndash; Present</span>
+            </div>
+            <ul class="snapshot-list">
+              <li>
+                <span class="snap-k">Primary Positioning</span>
+                <span class="snap-v">Senior Frontend &amp; Full-Stack Software Engineer</span>
+              </li>
+              <li>
+                <span class="snap-k">Current Leadership Scope</span>
+                <span class="snap-v">Consultant &amp; 4-Developer Team Lead (Zipflex Technologies)</span>
+              </li>
+              <li>
+                <span class="snap-k">Core Stack</span>
+                <span class="snap-v">Angular, React, TypeScript, Node.js, Python, PostgreSQL</span>
+              </li>
+              <li>
+                <span class="snap-k">Education</span>
+                <span class="snap-v">M.Sc. Computer Science (SPPU, Grade A, English Medium)</span>
+              </li>
+              <li>
+                <span class="snap-k">Mobility &amp; Notice</span>
+                <span class="snap-v">Pune, India &middot; Open to Relocation &middot; 15-Day Notice</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
       </div>
     </div>
 
-    <!-- Skills -->
+    <!-- Selected Case Studies -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div class="sec-eyebrow">Selected Engineering Work</div>
+          <h2 class="sec-title">Architecture Case Studies &amp; Open Source</h2>
+          <p class="sec-sub">Production engineering contributions presented at a high architectural level to respect client confidentiality, alongside public GitHub repositories.</p>
+        </div>
+
+        <div class="projects-grid grid-child-safe">
+          <article class="project-card reveal">
+            <div>
+              <span class="proj-badge">Full-Stack Leadership &middot; 2026</span>
+              <h3>Centralized Drone Monitoring Platform (CDMP)</h3>
+              <p class="proj-detail"><strong>Challenge:</strong> Build a responsive, role-secured operational monitoring platform designed to support 26 districts and live-streaming capacity for up to 300 drones (planned platform capacity).</p>
+              <p class="proj-detail"><strong>Architecture &amp; Contribution:</strong> Leading React/TypeScript frontend architecture and coordinating a four-developer team; developing Node.js/Express REST APIs, PostgreSQL data flows, JWT access/refresh authentication, OAuth/RBAC, Docker setup, and UI rendering/pagination optimizations.</p>
+              <p class="proj-detail"><strong>Value Delivered:</strong> Established modular component standards, secure role-gated access, PR review governance, and cohesive client-aligned delivery.</p>
+              <div class="tag-group" style="margin-top:12px;">
+                <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span>
+                <span class="tag">Express.js</span><span class="tag">PostgreSQL</span><span class="tag">JWT / OAuth / RBAC</span><span class="tag">Docker</span>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="proj-note">Confidential client platform &mdash; architectural summary only</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div>
+              <span class="proj-badge">Enterprise Product &middot; 2023&ndash;2025</span>
+              <h3>Pipeline Management System (PIL)</h3>
+              <p class="proj-detail"><strong>Challenge:</strong> Deliver and scale maintainable full-stack features for an industrial pipeline operations and maintenance platform while ensuring release stability.</p>
+              <p class="proj-detail"><strong>Architecture &amp; Contribution:</strong> Engineered Angular, TypeScript, RxJS, Node.js, and MySQL features; implemented lazy loading, OnPush change detection, reusable components, caching, SQL query tuning, and Jasmine/Karma unit, integration, E2E, and Postman API tests.</p>
+              <p class="proj-detail"><strong>Value Delivered:</strong> Improved runtime responsiveness and release confidence while serving as Scrum Master, primary client POC, and mentor for three interns.</p>
+              <div class="tag-group" style="margin-top:12px;">
+                <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">RxJS</span>
+                <span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Jasmine / Karma</span>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="proj-note">Proprietary enterprise product &mdash; Ironalytics Pvt. Ltd.</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div>
+              <span class="proj-badge">Cross-Functional Lead &middot; 2022&ndash;2023</span>
+              <h3>Bridge Monitoring &amp; Maintenance System</h3>
+              <p class="proj-detail"><strong>Challenge:</strong> Coordinate web, backend, and mobile workstreams for an infrastructure monitoring solution with active stakeholder demos and field feedback.</p>
+              <p class="proj-detail"><strong>Architecture &amp; Contribution:</strong> Led a three-person cross-functional team and engineered the Angular/TypeScript web frontend, integrating REST APIs built by separate Java backend and iOS mobile developers.</p>
+              <p class="proj-detail"><strong>Value Delivered:</strong> Owned Scrum coordination, client calls, technical seminars, and onsite demos to keep multi-platform delivery aligned.</p>
+              <div class="tag-group" style="margin-top:12px;">
+                <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">REST API Integration</span>
+                <span class="tag">Cross-Functional Leadership</span><span class="tag">Scrum</span>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <span class="proj-note">Cyberian Strategic Consultants Pvt. Ltd.</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div>
+              <span class="proj-badge">Open Source &middot; Public Code</span>
+              <h3>Angular Auth Starter Kit &amp; Angular 19 LMS</h3>
+              <p class="proj-detail"><strong>Architecture &amp; Contribution:</strong> Publicly inspectable TypeScript repositories demonstrating Angular Signals, Standalone Components, Route Guards, HTTP Interceptors, and modular feature architecture.</p>
+              <p class="proj-detail"><strong>Value Delivered:</strong> Clean, reusable reference implementations reflecting modern Angular patterns and structured project organization.</p>
+              <div class="tag-group" style="margin-top:12px;">
+                <span class="tag">Angular 19</span><span class="tag">TypeScript</span><span class="tag">Signals</span>
+                <span class="tag">Route Guards</span><span class="tag">HTTP Interceptors</span>
+              </div>
+            </div>
+            <div class="proj-footer">
+              <a href="https://github.com/tirandazadiba1-blip/angular-auth-starter-kit" target="_blank" rel="noopener noreferrer">Auth Starter Kit &rarr;</a>
+              <a href="https://github.com/tirandazadiba1-blip/e-learning-platform-angular19" target="_blank" rel="noopener noreferrer">Angular 19 LMS &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Employment Timeline -->
+    <section id="experience">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div class="sec-eyebrow">Career Progression</div>
+          <h2 class="sec-title">Professional Experience</h2>
+          <p class="sec-sub">Continuous software engineering delivery from early-career full-stack builds to senior frontend architecture and team leadership.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="exp-card reveal">
+            <div class="exp-header">
+              <div class="exp-role">Consultant &ndash; Full-Stack Development &amp; Technical Leadership</div>
+              <span class="exp-period">Aug 2026 &ndash; Present</span>
+            </div>
+            <div class="exp-org">Zipflex Technologies LLP &middot; Centralized Drone Monitoring Platform (CDMP)</div>
+            <ul>
+              <li>Lead <strong>React &amp; TypeScript</strong> frontend architecture and coordinate a four-developer full-stack team building a centralized drone-monitoring platform designed to support 26 districts and live-streaming capacity for up to 300 drones (planned platform capacity).</li>
+              <li>Build <strong>Node.js/Express.js REST APIs</strong> and <strong>PostgreSQL</strong> functionality with JWT access/refresh tokens, OAuth/RBAC authorization, bcrypt password hashing, and Dockerized environments.</li>
+              <li>Optimize data-dense views via React rendering optimization, code splitting, bundle optimization, debouncing, throttling, and API pagination; own PR reviews, Postman verification, client alignment, mentoring, and AI-assisted debugging/review/test workflows.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-header">
+              <div class="exp-role">Independent Freelance Software Developer</div>
+              <span class="exp-period">May 2025 &ndash; Jul 2026</span>
+            </div>
+            <div class="exp-org">Self-Employed</div>
+            <ul>
+              <li>Conducted independent freelance software development across modern frontend architecture, TypeScript engineering, API integration, and full-stack web application delivery.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-header">
+              <div class="exp-role">Software Engineer II</div>
+              <span class="exp-period">Apr 2023 &ndash; Apr 2025</span>
+            </div>
+            <div class="exp-org">Ironalytics Private Limited &middot; Pipeline Management System (PIL)</div>
+            <ul>
+              <li>Engineered full-stack features for an industrial pipeline operations platform using <strong>Angular, TypeScript, RxJS, Node.js, and MySQL</strong>.</li>
+              <li>Applied Angular lazy loading, OnPush change detection, reusable component libraries, caching, and SQL query optimization.</li>
+              <li>Authored <strong>Jasmine &amp; Karma</strong> unit tests alongside integration, functional, end-to-end, and Postman API testing; served as <strong>Scrum Master</strong>, primary client contact, and mentor for three interns.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-header">
+              <div class="exp-role">Technical Consultant &amp; Independent Digital Services Venture</div>
+              <span class="exp-period">Jul 2022 &ndash; Mar 2023</span>
+            </div>
+            <div class="exp-org">Cyberian Strategic Consultants Pvt. Ltd. &amp; Freelance</div>
+            <ul>
+              <li><strong>Bridge Monitoring &amp; Maintenance System:</strong> Led a three-person cross-functional team and built the Angular/TypeScript web frontend integrating with separate Java backend and iOS mobile developers; owned Scrum, client demos, seminars, and onsite meetings.</li>
+              <li><strong>Independent Digital Services Venture:</strong> Owned requirements, pricing, and delivery for local business clients; built responsive websites and QR-code digital restaurant menus (HTML5, CSS3, TypeScript, React) while coordinating two backend/mobile developers.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-header">
+              <div class="exp-role">Software Engineer (Intern &rarr; Junior SE &rarr; Software Engineer)</div>
+              <span class="exp-period">Feb 2019 &ndash; Jun 2022</span>
+            </div>
+            <div class="exp-org">Broadstairs IT Solutions (OPC) Pvt. Ltd. &middot; Sortted, Pantomah &amp; Ryzali</div>
+            <ul>
+              <li>Promoted twice while building production web applications across <strong>Angular, TypeScript, Python, Flask, MySQL</strong>, and secondary PHP/CodeIgniter.</li>
+              <li>Developed modular Angular frontend components and Python/Flask REST API endpoints for Sortted and Pantomah; independently built the Ryzali e-commerce storefront, cart, checkout, payment gateway integration, and admin panel (deployment handled by another team member).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
     <section id="skills">
       <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">Technical Capabilities</div>
-          <h2 class="sec-title">Verified Engineering Stack</h2>
-          <p class="sec-lead">Production-verified skills aligned with modern European frontend and full-stack engineering teams.</p>
+        <div class="sec-header reveal">
+          <div class="sec-eyebrow">Verified Competencies</div>
+          <h2 class="sec-title">Technical Skills &amp; Engineering Tooling</h2>
+          <p class="sec-sub">Organized directly from verified commercial experience and project delivery.</p>
         </div>
-        <div class="skills-grid">
-          <div class="skill-card">
+
+        <div class="skills-grid grid-child-safe">
+          <div class="card reveal">
             <h3>Frontend Engineering</h3>
-            <div class="tags">
+            <div class="tag-group">
               <span class="tag">Angular</span><span class="tag">React</span><span class="tag">TypeScript</span>
               <span class="tag">JavaScript</span><span class="tag">RxJS</span><span class="tag">NgRx</span>
               <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">SCSS</span>
             </div>
           </div>
-          <div class="skill-card">
+          <div class="card reveal">
             <h3>Backend &amp; Databases</h3>
-            <div class="tags">
+            <div class="tag-group">
               <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Python</span>
               <span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span>
-              <span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">PHP / CodeIgniter (Secondary)</span>
+              <span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">PHP / CodeIgniter</span>
             </div>
           </div>
-          <div class="skill-card">
+          <div class="card reveal">
             <h3>Architecture &amp; Performance</h3>
-            <div class="tags">
+            <div class="tag-group">
               <span class="tag">SOLID Principles</span><span class="tag">OOP</span><span class="tag">Design Patterns</span>
-              <span class="tag">Modular Architecture</span><span class="tag">Lazy Loading</span><span class="tag">OnPush</span>
-              <span class="tag">Code Splitting</span><span class="tag">Caching</span><span class="tag">API Pagination</span>
-              <span class="tag">Debouncing / Throttling</span><span class="tag">SQL &amp; Bundle Optimization</span>
-              <span class="tag">React Rendering Optimization</span>
+              <span class="tag">Modular Architecture</span><span class="tag">Reusable Components</span>
+              <span class="tag">Lazy Loading</span><span class="tag">OnPush</span><span class="tag">Code Splitting</span>
+              <span class="tag">Caching</span><span class="tag">API Pagination</span><span class="tag">Debouncing / Throttling</span>
+              <span class="tag">SQL &amp; Bundle Optimization</span><span class="tag">React Rendering</span>
             </div>
           </div>
-          <div class="skill-card">
+          <div class="card reveal">
             <h3>Testing &amp; Security</h3>
-            <div class="tags">
+            <div class="tag-group">
               <span class="tag">Jasmine</span><span class="tag">Karma</span><span class="tag">Postman</span>
               <span class="tag">Unit Testing</span><span class="tag">Integration Testing</span>
               <span class="tag">Functional Testing</span><span class="tag">End-to-End Testing</span>
               <span class="tag">JWT</span><span class="tag">OAuth</span><span class="tag">RBAC</span>
             </div>
           </div>
-          <div class="skill-card">
+          <div class="card reveal">
             <h3>Cloud, DevOps &amp; Leadership</h3>
-            <div class="tags">
-              <span class="tag">AWS (EC2, S3)</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
+            <div class="tag-group">
+              <span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
               <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Bitbucket</span>
               <span class="tag">Technical Leadership</span><span class="tag">Agile / Scrum</span>
               <span class="tag">Jira</span><span class="tag">Mentoring</span><span class="tag">Code Reviews</span>
             </div>
           </div>
-          <div class="skill-card">
+          <div class="card reveal">
             <h3>AI-Assisted Software Engineering</h3>
-            <div class="tags">
+            <div class="tag-group">
               <span class="tag">GitHub Copilot</span><span class="tag">ChatGPT</span>
               <span class="tag">Google Antigravity</span><span class="tag">AI-Assisted Debugging</span>
               <span class="tag">AI-Assisted Code Reviews</span><span class="tag">Test Generation</span>
@@ -333,169 +622,33 @@
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">Career History</div>
-          <h2 class="sec-title">Professional Experience</h2>
-        </div>
-        <div class="timeline">
-          <article class="exp-card">
-            <div class="exp-top">
-              <div class="exp-role">Consultant &ndash; Full-Stack Development &amp; Technical Leadership</div>
-              <div class="exp-date">Aug 2026 &ndash; Present</div>
-            </div>
-            <div class="exp-org">Zipflex Technologies LLP &middot; Centralized Drone Monitoring Platform (CDMP)</div>
-            <ul>
-              <li>Lead <strong>React and TypeScript</strong> frontend architecture and coordinate a four-developer full-stack team building a centralized drone-monitoring platform designed to support 26 districts and live-streaming capacity for up to 300 drones (planned platform capacity).</li>
-              <li>Build <strong>Node.js/Express.js REST APIs</strong> and <strong>PostgreSQL</strong> data flows with JWT access/refresh tokens, OAuth/RBAC authorization, bcrypt hashing, and Dockerized environments.</li>
-              <li>Apply React rendering optimization, code splitting, bundle optimization, debouncing, throttling, and API pagination; own PR reviews, Postman verification, client alignment, and mentoring.</li>
-            </ul>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <div class="exp-role">Independent Freelance Software Developer</div>
-              <div class="exp-date">May 2025 &ndash; Jul 2026</div>
-            </div>
-            <div class="exp-org">Self-Employed</div>
-            <ul>
-              <li>Conducted independent freelance software development focused on modern frontend architecture, TypeScript engineering, API integration, and full-stack web application delivery.</li>
-            </ul>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <div class="exp-role">Software Engineer II</div>
-              <div class="exp-date">Apr 2023 &ndash; Apr 2025</div>
-            </div>
-            <div class="exp-org">Ironalytics Private Limited &middot; Pipeline Management System (PIL)</div>
-            <ul>
-              <li>Delivered full-stack features for an industrial pipeline operations and maintenance platform using <strong>Angular, TypeScript, RxJS, Node.js, and MySQL</strong>.</li>
-              <li>Improved application performance via Angular lazy loading, OnPush change detection, reusable component libraries, caching, and SQL query optimization.</li>
-              <li>Wrote <strong>Jasmine and Karma</strong> unit tests alongside integration, end-to-end, Postman API, and functional testing; served as <strong>Scrum Master</strong>, primary client contact, and mentor for three interns.</li>
-            </ul>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <div class="exp-role">Technical Consultant &amp; Independent Digital Services Venture</div>
-              <div class="exp-date">Jul 2022 &ndash; Mar 2023</div>
-            </div>
-            <div class="exp-org">Cyberian Strategic Consultants Pvt. Ltd. &amp; Freelance</div>
-            <ul>
-              <li><strong>Bridge Monitoring &amp; Maintenance System (Jul 2022 &ndash; Mar 2023):</strong> Led a three-person cross-functional team and engineered the Angular/TypeScript web frontend integrating with separate Java backend and iOS mobile developers; owned Scrum, client demos, seminars, and onsite meetings.</li>
-              <li><strong>Independent Digital Services Venture:</strong> Built responsive business websites and QR-code digital restaurant menu interfaces (HTML5, CSS3, TypeScript, React) while coordinating two backend and mobile developers.</li>
-            </ul>
-          </article>
-
-          <article class="exp-card">
-            <div class="exp-top">
-              <div class="exp-role">Software Engineer (Intern &rarr; Junior SE &rarr; Software Engineer)</div>
-              <div class="exp-date">Feb 2019 &ndash; Jun 2022</div>
-            </div>
-            <div class="exp-org">Broadstairs IT Solutions (OPC) Pvt. Ltd. &middot; Sortted, Pantomah &amp; Ryzali</div>
-            <ul>
-              <li>Promoted twice while building production web applications across <strong>Angular, TypeScript, Python, Flask, MySQL</strong>, and secondary PHP/CodeIgniter.</li>
-              <li>Developed modular Angular/TypeScript frontend components and Python/Flask REST API endpoints for Sortted and Pantomah; independently built the Ryzali e-commerce storefront, checkout, payment integration, and admin panel (deployment handled by another team member).</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Case Studies -->
-    <section id="projects">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">Selected Work &amp; Open-Source Repositories</div>
-          <h2 class="sec-title">Engineering Case Studies</h2>
-          <p class="sec-lead">High-level architectural summaries of production systems (sanitized to protect client confidentiality) alongside public GitHub repositories.</p>
-        </div>
-        <div class="projects-grid">
-          <article class="proj-card">
-            <div>
-              <div class="proj-type">Production Leadership &middot; Full-Stack Architecture</div>
-              <h3>Centralized Drone Monitoring Platform (CDMP)</h3>
-              <p>Architected React/TypeScript frontend modules and Node.js/Express + PostgreSQL REST services for a centralized monitoring platform designed to support 26 districts and up to 300 drones (planned platform capacity). Implemented JWT access/refresh lifecycle, OAuth/RBAC, Dockerized setup, and UI rendering optimizations while coordinating four developers.</p>
-              <div class="tags">
-                <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span>
-                <span class="tag">PostgreSQL</span><span class="tag">JWT / RBAC</span><span class="tag">Docker</span>
-              </div>
-            </div>
-            <div class="proj-links"><span style="color:var(--text-muted);font-weight:500;">Proprietary client platform (high-level overview only)</span></div>
-          </article>
-
-          <article class="proj-card">
-            <div>
-              <div class="proj-type">Enterprise Product &middot; Angular &amp; Scrum Leadership</div>
-              <h3>Pipeline Management System (PIL)</h3>
-              <p>Full-stack industrial pipeline operations and maintenance application built with Angular, TypeScript, RxJS, Node.js, and MySQL. Applied lazy loading, OnPush change detection, caching, SQL tuning, and Jasmine/Karma unit &amp; E2E testing while serving as Scrum Master and primary client contact.</p>
-              <div class="tags">
-                <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">RxJS</span>
-                <span class="tag">Node.js</span><span class="tag">MySQL</span><span class="tag">Jasmine / Karma</span>
-              </div>
-            </div>
-            <div class="proj-links"><span style="color:var(--text-muted);font-weight:500;">Proprietary enterprise product</span></div>
-          </article>
-
-          <article class="proj-card">
-            <div>
-              <div class="proj-type">Open Source &middot; TypeScript Architecture</div>
-              <h3>Angular Authentication Starter Kit</h3>
-              <p>Reusable Angular and TypeScript authentication architecture featuring Angular Signals, Route Guards, HTTP Interceptors, and modular token-handling patterns designed for clean enterprise frontend security.</p>
-              <div class="tags">
-                <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Signals</span>
-                <span class="tag">Route Guards</span><span class="tag">HTTP Interceptors</span>
-              </div>
-            </div>
-            <div class="proj-links">
-              <a href="https://github.com/tirandazadiba1-blip/angular-auth-starter-kit" target="_blank" rel="noopener noreferrer">View Repository &rarr;</a>
-            </div>
-          </article>
-
-          <article class="proj-card">
-            <div>
-              <div class="proj-type">Open Source &middot; Modern Angular 19</div>
-              <h3>E-Learning Platform (Angular 19)</h3>
-              <p>Modular Learning Management System built with Angular 19 standalone components and Signals, demonstrating structured component decomposition, scalable state management, and clean frontend architecture.</p>
-              <div class="tags">
-                <span class="tag">Angular 19</span><span class="tag">TypeScript</span><span class="tag">Standalone Components</span>
-                <span class="tag">Signals</span>
-              </div>
-            </div>
-            <div class="proj-links">
-              <a href="https://github.com/tirandazadiba1-blip/e-learning-platform-angular19" target="_blank" rel="noopener noreferrer">View Repository &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engineering Practices -->
+    <!-- Engineering Standards -->
     <section id="engineering">
       <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">How I Build Software</div>
-          <h2 class="sec-title">Engineering Ownership &amp; Quality Standards</h2>
+        <div class="sec-header reveal">
+          <div class="sec-eyebrow">Engineering Principles</div>
+          <h2 class="sec-title">How I Deliver Production Software</h2>
         </div>
-        <div class="pillars-grid">
-          <div class="pillar">
-            <h3>Modular Architecture &amp; Maintainability</h3>
-            <p>Apply SOLID principles, clean component boundaries, reusable design patterns, and strict TypeScript typing so multi-developer teams can ship features predictably without accruing brittle UI debt.</p>
+        <div class="pillars-grid grid-child-safe">
+          <div class="card reveal">
+            <div class="pillar-num">01 / ARCHITECTURE</div>
+            <h3>Maintainable, Modular Systems</h3>
+            <p>Design clear module boundaries, reusable component systems, and strict TypeScript contracts guided by SOLID principles so teams can scale features safely.</p>
           </div>
-          <div class="pillar">
-            <h3>Performance-First Frontend &amp; Data Flows</h3>
-            <p>Prevent bottlenecks using Angular lazy loading, OnPush change detection, React rendering optimization, code splitting, bundle optimization, debouncing/throttling, API pagination, caching, and SQL query tuning.</p>
+          <div class="card reveal">
+            <div class="pillar-num">02 / PERFORMANCE</div>
+            <h3>Measured Responsiveness</h3>
+            <p>Prevent frontend and backend bottlenecks using lazy loading, OnPush change detection, React rendering optimization, code splitting, API pagination, caching, and SQL query tuning.</p>
           </div>
-          <div class="pillar">
-            <h3>Security &amp; Verification Discipline</h3>
-            <p>Build secure JWT/OAuth/RBAC authorization flows and safeguard releases through Jasmine/Karma unit tests, integration testing, end-to-end testing, Postman API checks, and structured pull-request reviews.</p>
+          <div class="card reveal">
+            <div class="pillar-num">03 / QUALITY &amp; SECURITY</div>
+            <h3>Defense-in-Depth &amp; Testing</h3>
+            <p>Implement secure JWT/OAuth/RBAC authorization flows and protect production releases with Jasmine/Karma unit tests, integration/E2E verification, Postman checks, and thorough PR reviews.</p>
           </div>
-          <div class="pillar">
-            <h3>Pragmatic Leadership &amp; Modern Workflows</h3>
-            <p>Bridge technical teams and business stakeholders via Agile/Scrum facilitation, mentoring, and disciplined AI-assisted software engineering (GitHub Copilot, ChatGPT, Google Antigravity) for faster debugging, reviews, and test generation.</p>
+          <div class="card reveal">
+            <div class="pillar-num">04 / OWNERSHIP</div>
+            <h3>Pragmatic Leadership &amp; Delivery</h3>
+            <p>Align engineering execution with stakeholder goals through Scrum facilitation, mentoring, clear documentation, and disciplined AI-assisted engineering workflows.</p>
           </div>
         </div>
       </div>
@@ -503,48 +656,54 @@
 
     <!-- Resumes, Education & Contact -->
     <section id="resumes">
-      <div class="container two-col">
-        <div class="info-box">
-          <h3>Finalized Finland CVs (PDF)</h3>
-          <p>Download clean, two-page, ATS-compatible Nordic CVs aligned with this portfolio:</p>
-          <div class="hero-ctas" style="margin-top:12px;">
-            <a class="btn btn-primary" href="./assets/Adiba_Tirandaz_Senior_Full_Stack_Engineer_Finland.pdf" target="_blank" rel="noopener noreferrer">Senior Full-Stack CV (PDF)</a>
-            <a class="btn btn-outline" href="./assets/Adiba_Tirandaz_Senior_Frontend_Engineer_Finland.pdf" target="_blank" rel="noopener noreferrer">Senior Frontend CV (PDF)</a>
+      <div class="container two-col grid-child-safe">
+        <div class="card reveal">
+          <h3>Download Latest Resumes (PDF)</h3>
+          <p>Select the role-focused, two-page, ATS-compatible PDF CV that best fits your engineering opening:</p>
+          <div class="cv-buttons">
+            <a class="btn btn-primary" href="./assets/Adiba_Tirandaz_Senior_Frontend_Engineer_CV.pdf" download="Adiba_Tirandaz_Senior_Frontend_Engineer_CV.pdf">Download Frontend Engineer CV</a>
+            <a class="btn btn-secondary" href="./assets/Adiba_Tirandaz_Senior_Full_Stack_Engineer_CV.pdf" download="Adiba_Tirandaz_Senior_Full_Stack_Engineer_CV.pdf">Download Full-Stack Engineer CV</a>
           </div>
-          <h3 style="margin-top:22px;">Education</h3>
-          <p><strong>M.Sc. Computer Science</strong> &mdash; Savitribai Phule Pune University (Poona College), Jun 2018 &ndash; Nov 2020 (Grade A, English Medium)</p>
-          <p><strong>B.Sc. Computer Science</strong> &mdash; Savitribai Phule Pune University (Abeda Inamdar Senior College), Jun 2015 &ndash; May 2018 (English Medium)</p>
+          <h3>Education</h3>
+          <p style="margin-bottom:8px;"><strong>M.Sc. Computer Science</strong> &mdash; Savitribai Phule Pune University (Poona College), Jun 2018 &ndash; Nov 2020 &middot; Grade A &middot; English Medium</p>
+          <p><strong>B.Sc. Computer Science</strong> &mdash; Savitribai Phule Pune University (Abeda Inamdar Senior College), Jun 2015 &ndash; May 2018 &middot; English Medium</p>
         </div>
 
-        <div class="info-box" id="contact">
+        <div class="card reveal" id="contact">
           <h3>Contact &amp; International Relocation</h3>
-          <p>Open to permanent, full-time <strong>Senior Frontend</strong> and <strong>Senior Full-Stack Software Engineer</strong> roles anywhere in Finland (on-site, hybrid, or remote) with employer-supported relocation and appropriate legal work residence permit pathways.</p>
-          <p><strong>Notice Period:</strong> 15 Days &middot; <strong>Compensation:</strong> Negotiable</p>
-          <p><strong>Email:</strong> <a href="mailto:tirandazadiba1@gmail.com">tirandazadiba1@gmail.com</a></p>
-          <p><strong>Phone:</strong> <a href="tel:+919890164647">+91 9890164647</a></p>
-          <p><strong>Profiles:</strong>
-            <a href="https://www.linkedin.com/in/adiba-tirandaz-09a94236b/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot;
-            <a href="https://github.com/tirandazadiba1-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </p>
+          <p>Available for permanent, full-time <strong>Senior Frontend</strong>, <strong>Senior Full-Stack</strong>, and <strong>Senior Software Engineer</strong> roles across Europe and international product teams, with flexible employer-supported relocation and legal work authorization pathways.</p>
+          <ul class="contact-list">
+            <li><strong>Notice Period:</strong> 15 Days &middot; <strong>Compensation:</strong> Negotiable</li>
+            <li><strong>Email:</strong> <a href="mailto:tirandazadiba1@gmail.com">tirandazadiba1@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+919890164647">+91 9890164647</a></li>
+            <li><strong>Location:</strong> Pune, India (Open to International Relocation)</li>
+            <li><strong>Profiles:</strong>
+              <a href="https://www.linkedin.com/in/adiba-tirandaz-09a94236b/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot;
+              <a href="https://github.com/tirandazadiba1-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      &copy; 2026 Adiba Tirandaz &middot; Senior Software Engineer &middot; Pune, India &rarr; Open to Finland Relocation
+    <div class="container footer-inner">
+      <span>&copy; 2026 Adiba Tirandaz &middot; Senior Software Engineer</span>
+      <span>Angular &middot; React &middot; TypeScript &middot; Node.js &middot; Python &middot; PostgreSQL</span>
     </div>
   </footer>
 
   <script>
     (function () {
-      const btn = document.getElementById('themeToggle');
-      const saved = localStorage.getItem('theme');
-      if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-      btn.addEventListener('click', function () {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
+      // Theme toggle
+      const themeBtn = document.getElementById('themeToggle');
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      themeBtn.addEventListener('click', function () {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) {
           document.documentElement.removeAttribute('data-theme');
           localStorage.setItem('theme', 'light');
         } else {
@@ -552,6 +711,36 @@
           localStorage.setItem('theme', 'dark');
         }
       });
+
+      // Mobile nav toggle
+      const menuBtn = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      menuBtn.addEventListener('click', function () {
+        const open = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileNav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Subtle scroll-reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+      }
     })();
   </script>
 </body>
