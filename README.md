@@ -2,10 +2,11 @@
 
 Live Portfolio: **https://tirandazadiba1-blip.github.io/adiba-portfolio/**
 
-Minimal, responsive, European-recruiter-ready portfolio for **Adiba Tirandaz** (Senior Software Engineer — Frontend Architecture & Full-Stack Web Engineering).
+Clean, responsive portfolio for **Adiba Tirandaz** — Software Engineer | 5+ Years of Experience | Angular, React & TypeScript | Transitioning to Java Full-Stack Development.
 
 ## Highlights
-- Clean Nordic-inspired light/dark minimal design with zero heavy runtime dependencies
-- Aligned with verified production experience (Feb 2019 – Dec 2026) across Angular, React, TypeScript, Node.js, Express.js, Python/Flask, Java, PostgreSQL, and MySQL
-- High-level, confidentiality-safe architectural summaries of production systems and links to public GitHub repositories
-- Direct downloads for ATS-compatible two-page Finland CVs (Senior Frontend & Senior Full-Stack)
+- Responsive light/dark design with zero heavy runtime dependencies
+- Aligned 100% with verified professional experience (Angular, React, TypeScript, earlier PHP/CodeIgniter/MySQL, Git/CI/CD workflows, Agile/Scrum, and fresher mentoring)
+- Clearly separates professional skills, basic familiarity (`Jasmine`, `Karma`), and technologies currently being learned (`Core Java`, `OOP`, `DSA`, `SQL`)
+- Highlights ongoing independent project `CtrlAltHired` (implemented React/TypeScript frontend + planned Java/Spring Boot backend migration)
+- Direct downloads for all three ATS-friendly 2027 resumes (Frontend, Junior Java Full-Stack, Junior Java Backend)
